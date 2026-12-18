@@ -111,7 +111,7 @@ def toggle_favorite(email: str) -> bool:
         if contact is None:
             raise ValueError("Contact not found.")
         else:
-            contact.favorite = True
+            contact.favorite = not contact.favorite
             session.commit()
 
             return contact.favorite
