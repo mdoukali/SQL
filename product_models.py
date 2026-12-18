@@ -125,3 +125,14 @@ if __name__ == "__main__":
 
         for p in products:
             print(f"    {p.name} - ({p.category.name})")
+
+from sqlalchemy import inspect
+
+inspector = inspect(engine)
+
+# List all tables
+print("\nTables:", inspector.get_table_names())
+
+# Get column details for a specific table
+for column in inspector.get_columns("products"):
+    print(f"  {column['name']}: {column['type']} (nullable={column['nullable']})")
